@@ -1,0 +1,30 @@
+{
+  "_comment": [
+    "MCP (Model Context Protocol) server configuration for Claude Code.",
+    "Each entry under 'mcpServers' defines a server that Claude Code can connect to.",
+    "Format: { 'mcpServers': { '<name>': { 'command': '<cmd>', 'args': [...], 'env': {...} } } }",
+    "SECURITY: All MCP servers must be reviewed and approved before uncommenting.",
+    "See docs/mcp-setup.md for configuration instructions and approval process."
+  ],
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    },
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena",
+        "serena",
+        "start-mcp-server",
+        "--context",
+        "ide-assistant"
+      ]
+    }
+  }
+}
